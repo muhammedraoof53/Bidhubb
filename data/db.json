@@ -1,0 +1,182 @@
+{
+  "users": [
+    { "id": 1, "username": "nebula_trader", "email": "nebula@bidhub.space", "password": "demo123", "avatar": "NT", "balance": 5000, "rating": 4.8, "bids": 24, "wins": 7 },
+    { "id": 2, "username": "stardust_seller", "email": "stardust@bidhub.space", "password": "demo123", "avatar": "SS", "balance": 12500, "rating": 4.9, "bids": 56, "wins": 23 },
+    { "id": 3, "username": "cosmic_buyer", "email": "cosmic@bidhub.space", "password": "demo123", "avatar": "CB", "balance": 3200, "rating": 4.5, "bids": 12, "wins": 4 },
+    { "id": 4, "username": "galaxy_guru", "email": "galaxy@bidhub.space", "password": "demo123", "avatar": "GG", "balance": 8800, "rating": 4.7, "bids": 38, "wins": 15 },
+    { "id": 5, "username": "demo_user", "email": "demo@bidhub.space", "password": "password", "avatar": "DU", "balance": 2000, "rating": 4.0, "bids": 5, "wins": 1 }
+  ],
+  "categories": ["Electronics", "Collectibles", "Art", "Vehicles", "Watches", "Jewelry", "Gaming", "Fashion"],
+  "products": [
+    {
+      "id": 1,
+      "title": "Apple MacBook Pro M3 Max – Stellar Silver",
+      "description": "Factory-sealed MacBook Pro with the M3 Max chip, 48GB unified memory, and 2TB SSD. The pinnacle of portable computing, floating in from a parallel universe. Includes all original accessories and a 1-year warranty transfer.",
+      "category": "Electronics",
+      "image": "laptop",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Apple_MacBook_Pro%2C_model_A1278-8112.jpg?width=800",
+      "startingPrice": 2200,
+      "currentBid": 2750,
+      "buyNow": 3800,
+      "seller": 2,
+      "endTime": "2026-06-20T18:00:00Z",
+      "bids": [
+        { "userId": 1, "amount": 2750, "time": "2026-06-13T10:22:00Z" },
+        { "userId": 3, "amount": 2600, "time": "2026-06-13T09:15:00Z" },
+        { "userId": 4, "amount": 2400, "time": "2026-06-12T14:30:00Z" }
+      ],
+      "condition": "New",
+      "views": 1842,
+      "watchCount": 204,
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "1969 Rolex Daytona – Panda Dial",
+      "description": "An extraordinary vintage Rolex Cosmograph Daytona ref. 6239 with the iconic panda dial in exceptional condition. Serviced in 2024 by a certified Rolex watchmaker. Box and papers original.",
+      "category": "Watches",
+      "image": "watch",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Macro_photography_of_a_Rolex_watch.jpg?width=800",
+      "startingPrice": 45000,
+      "currentBid": 58200,
+      "buyNow": null,
+      "seller": 4,
+      "endTime": "2026-06-18T22:00:00Z",
+      "bids": [
+        { "userId": 2, "amount": 58200, "time": "2026-06-13T11:00:00Z" },
+        { "userId": 1, "amount": 55000, "time": "2026-06-13T08:45:00Z" },
+        { "userId": 3, "amount": 50000, "time": "2026-06-12T20:00:00Z" }
+      ],
+      "condition": "Excellent",
+      "views": 9204,
+      "watchCount": 1023,
+      "featured": true
+    },
+    {
+      "id": 3,
+      "title": "Sony PlayStation 5 Pro – Cosmic Bundle",
+      "description": "PS5 Pro console with DualSense Edge controller, 3-month PS Plus subscription, and 5 blockbuster titles. Limited galaxy-edition skin included. Mint condition, barely used.",
+      "category": "Gaming",
+      "image": "gaming",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/PlayStation_5_and_DualSense_with_transparent_background.png?width=800",
+      "startingPrice": 700,
+      "currentBid": 880,
+      "buyNow": 1100,
+      "seller": 1,
+      "endTime": "2026-06-17T15:00:00Z",
+      "bids": [
+        { "userId": 4, "amount": 880, "time": "2026-06-13T12:30:00Z" },
+        { "userId": 5, "amount": 820, "time": "2026-06-13T10:00:00Z" }
+      ],
+      "condition": "Like New",
+      "views": 3122,
+      "watchCount": 387,
+      "featured": false
+    },
+    {
+      "id": 4,
+      "title": "Original Banksy 'Space Girl' – Signed Print",
+      "description": "Authenticated Banksy screen print from the 2006 'Barely Legal' exhibition. COA from Pest Control. Gallery-framed. This piece has never been publicly auctioned before — it comes direct from a private LA collection.",
+      "category": "Art",
+      "image": "art",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kazimir_Malewich%2C_Black_Square_(1915).jpg?width=800",
+      "startingPrice": 18000,
+      "currentBid": 24500,
+      "buyNow": null,
+      "seller": 2,
+      "endTime": "2026-06-22T20:00:00Z",
+      "bids": [
+        { "userId": 3, "amount": 24500, "time": "2026-06-13T09:50:00Z" },
+        { "userId": 1, "amount": 22000, "time": "2026-06-12T18:30:00Z" }
+      ],
+      "condition": "Excellent",
+      "views": 5672,
+      "watchCount": 614,
+      "featured": true
+    },
+    {
+      "id": 5,
+      "title": "Pokémon 1st Edition Charizard – PSA 9",
+      "description": "The holy grail of Pokémon cards. 1999 1st Edition Base Set Charizard graded PSA 9 MINT. Comes in a custom magnetic case with UV protection. Investment-grade collectible.",
+      "category": "Collectibles",
+      "image": "card",
+      "startingPrice": 8000,
+      "currentBid": 11500,
+      "buyNow": null,
+      "seller": 4,
+      "endTime": "2026-06-21T00:00:00Z",
+      "bids": [
+        { "userId": 2, "amount": 11500, "time": "2026-06-13T13:00:00Z" },
+        { "userId": 5, "amount": 10000, "time": "2026-06-13T07:00:00Z" },
+        { "userId": 1, "amount": 9000, "time": "2026-06-12T22:00:00Z" }
+      ],
+      "condition": "Mint (Graded)",
+      "views": 7850,
+      "watchCount": 889,
+      "featured": true
+    },
+    {
+      "id": 6,
+      "title": "Tesla Model S Plaid 2024 – Stealth Black",
+      "description": "2024 Tesla Model S Plaid with 1020 hp, 0-60 in 1.99s. Full self-driving (supervised) included. 10,200 miles. Custom carbon fibre interior kit, 21\" Arachnid wheels, and enhanced autopilot hardware.",
+      "category": "Vehicles",
+      "image": "car",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tesla_Model_S_black_(1).jpg?width=800",
+      "startingPrice": 88000,
+      "currentBid": 94000,
+      "buyNow": null,
+      "seller": 2,
+      "endTime": "2026-06-25T12:00:00Z",
+      "bids": [
+        { "userId": 4, "amount": 94000, "time": "2026-06-13T11:45:00Z" },
+        { "userId": 1, "amount": 91000, "time": "2026-06-12T16:00:00Z" }
+      ],
+      "condition": "Used – Excellent",
+      "views": 12800,
+      "watchCount": 1420,
+      "featured": true
+    },
+    {
+      "id": 7,
+      "title": "Cartier Love Bracelet – 18K Rose Gold",
+      "description": "Classic Cartier Love Bracelet in 18K rose gold, size 17. Comes with original screwdriver, box, and papers from 2023 purchase. Light wear only.",
+      "category": "Jewelry",
+      "image": "jewelry",
+      "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gold_charm_bracelet.JPG?width=800",
+      "startingPrice": 5000,
+      "currentBid": 6200,
+      "buyNow": 7500,
+      "seller": 1,
+      "endTime": "2026-06-19T10:00:00Z",
+      "bids": [
+        { "userId": 3, "amount": 6200, "time": "2026-06-13T08:00:00Z" },
+        { "userId": 5, "amount": 5800, "time": "2026-06-12T21:30:00Z" }
+      ],
+      "condition": "Excellent",
+      "views": 4300,
+      "watchCount": 512,
+      "featured": false
+    },
+    {
+      "id": 8,
+      "title": "Supreme x Louis Vuitton Box Logo Hoodie – SS17",
+      "description": "The most iconic streetwear collab ever made. Supreme x LV box logo hoodie in black, size L. Worn twice. Comes with original receipt and tags still attached. Verified authentic via LEGIT APP.",
+      "category": "Fashion",
+      "image": "fashion",
+      "startingPrice": 3000,
+      "currentBid": 4100,
+      "buyNow": 5500,
+      "seller": 3,
+      "endTime": "2026-06-16T23:59:00Z",
+      "bids": [
+        { "userId": 1, "amount": 4100, "time": "2026-06-13T14:00:00Z" },
+        { "userId": 4, "amount": 3800, "time": "2026-06-13T12:00:00Z" },
+        { "userId": 2, "amount": 3400, "time": "2026-06-13T09:30:00Z" }
+      ],
+      "condition": "Like New",
+      "views": 6100,
+      "watchCount": 723,
+      "featured": false
+    }
+  ]
+}

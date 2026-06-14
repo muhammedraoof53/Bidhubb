@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BidHub — Auction the Universe</title>
+  <meta name="description" content="BidHub is the premier deep-space auction marketplace. Bid, win, and collect extraordinary items from across the cosmos.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Deep Space Canvas ── -->
+<canvas id="space-canvas" aria-hidden="true"></canvas>
+
+<!-- ── App Root ── -->
+<div id="app">
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav class="navbar">
+    <div class="nav-logo" onclick="App && navigateTo('home')">
+      <div class="nav-logo-icon">🪐</div>
+      <div class="nav-logo-text">BidHub</div>
+    </div>
+
+    <div class="nav-search">
+      <span class="nav-search-icon">🔍</span>
+      <input type="text" placeholder="Search the cosmos…" oninput="handleSearch(event)" />
+    </div>
+
+    <nav class="nav-links">
+      <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button>
+      <button class="nav-link" data-page="auctions" onclick="navigateTo('auctions')">Auctions</button>
+      <button class="nav-link" data-page="watchlist" onclick="navigateTo('watchlist')">Watchlist</button>
+      <button class="nav-link" data-page="dashboard" onclick="navigateTo('dashboard')">Dashboard</button>
+    </nav>
+
+    <!-- Auth: not logged in -->
+    <div class="nav-btn-group" id="nav-auth">
+      <button class="btn-nav-login" onclick="openLoginModal()">Log In</button>
+      <button class="btn-nav-register" onclick="openRegisterModal()">Sign Up Free</button>
+    </div>
+
+    <!-- Auth: logged in -->
+    <div class="nav-user hidden" id="nav-user">
+      <div style="text-align:right">
+        <div class="nav-username" id="nav-username"></div>
+        <div class="nav-balance" id="nav-balance"></div>
+      </div>
+      <div class="nav-dropdown">
+        <div class="nav-avatar" id="nav-avatar"></div>
+        <div class="nav-dropdown-menu">
+          <button class="dropdown-item" onclick="navigateTo('dashboard')">🚀 Dashboard</button>
+          <button class="dropdown-item" onclick="navigateTo('watchlist')">💜 Watchlist</button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item danger" onclick="App.logout()">🚪 Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════
+       PAGE: HOME
+  ══════════════════════════════ -->
+  <div class="page active" id="page-home">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-3d-scene" aria-hidden="true">
+        <div class="hero-ring ring-2"></div>
+        <div class="hero-ring"></div>
+        <div class="hero-planet-wrap">
+          <div class="hero-planet"></div>
+          <div class="hero-moon"></div>
+        </div>
+      </div>
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot"></div>
+        LIVE AUCTIONS ACROSS THE UNIVERSE
+      </div>
+      <h1 class="hero-title">
+        Where Rare Finds<br>
+        <span class="gradient-text">Orbit the Highest Bid</span>
+      </h1>
+      <p class="hero-sub">
+        BidHub is the deep-space marketplace for extraordinary items.
+        Bid, win, and collect across the cosmos — in real time.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" onclick="navigateTo('auctions')">🚀 Explore Auctions</button>
+        <button class="btn btn-secondary btn-lg" onclick="openRegisterModal()">✨ Create Account</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number">8,200+</div>
+          <div class="hero-stat-label">ACTIVE LISTINGS</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">142K</div>
+          <div class="hero-stat-label">REGISTERED BIDDERS</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">₹9.4Cr</div>
+          <div class="hero-stat-label">TOTAL SOLD</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">99.8%</div>
+          <div class="hero-stat-label">BUYER SATISFACTION</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <div class="section" style="padding-top:0">
+      <div class="featured-banner" id="featured-product">
+        <div class="hero-stat-number" style="opacity:.3">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div id="home-category-strip" class="category-strip"></div>
+
+    <!-- Product Grid -->
+    <div class="section" style="padding-top:0">
+      <div class="section-header">
+        <h2 class="section-title">🌌 <span>Live Auctions</span></h2>
+        <button class="btn btn-secondary btn-sm" onclick="navigateTo('auctions')">View All →</button>
+      </div>
+      <div class="product-grid" id="home-product-grid">
+        <!-- Skeleton loaders -->
+        ${[...Array(4)].map(() => `
+          <div style="background:var(--card-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);overflow:hidden">
+            <div class="skeleton" style="height:200px"></div>
+            <div style="padding:1.1rem">
+              <div class="skeleton" style="height:12px;width:60%;margin-bottom:.5rem"></div>
+              <div class="skeleton" style="height:16px;margin-bottom:.5rem"></div>
+              <div class="skeleton" style="height:16px;width:80%;margin-bottom:1rem"></div>
+              <div class="skeleton" style="height:36px"></div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- Why BidHub -->
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">🛸 <span>Why BidHub?</span></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem">
+        ${[
+          ['⚡','Lightning Bids','Sub-second bid processing with live updates. Never miss a winning moment.'],
+          ['🔒','Verified Listings','Every listing is reviewed. Buyer protection on every purchase.'],
+          ['🌍','UPI & Cards','Pay via UPI, net banking, or cards. Instant settlement in INR.'],
+          ['📊','Smart Alerts','Get notified the moment you\'re outbid or an auction ends.'],
+        ].map(([icon, title, desc]) => `
+          <div style="background:var(--card-bg);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:1.5rem;backdrop-filter:blur(10px)">
+            <div style="font-size:2rem;margin-bottom:.75rem">${icon}</div>
+            <div style="font-weight:700;margin-bottom:.4rem;font-size:.95rem">${title}</div>
+            <div style="color:var(--text-dim);font-size:.84rem;line-height:1.6">${desc}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+  </div><!-- /page-home -->
+
+  <!-- ══════════════════════════════
+       PAGE: AUCTIONS
+  ══════════════════════════════ -->
+  <div class="page" id="page-auctions">
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">🛸 <span>All Auctions</span></h2>
+        <span id="auctions-count" style="font-size:.85rem;color:var(--text-dim);font-family:var(--font-mono)"></span>
+      </div>
+
+      <!-- Sort / Filter bar -->
+      <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-bottom:1.5rem">
+        <select class="form-select" style="width:auto;padding:.4rem .8rem;font-size:.85rem" onchange="App.sortProducts(this.value)">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="ending">Ending Soonest</option>
+          <option value="bids">Most Bids</option>
+        </select>
+        <div id="auctions-category-strip" style="display:flex;gap:.5rem;flex-wrap:wrap"></div>
+      </div>
+
+      <div class="product-grid" id="auctions-product-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE: WATCHLIST
+  ══════════════════════════════ -->
+  <div class="page" id="page-watchlist">
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">💜 <span>Your Watchlist</span></h2>
+        <span id="watchlist-count" style="font-size:.85rem;color:var(--text-dim);font-family:var(--font-mono)"></span>
+      </div>
+      <div class="product-grid" id="watchlist-product-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PAGE: DASHBOARD
+  ══════════════════════════════ -->
+  <div class="page" id="page-dashboard">
+    <div class="section">
+      <h2 class="section-title" style="margin-bottom:1.5rem">🚀 <span>My Dashboard</span></h2>
+
+      <div class="dashboard-grid">
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+          <div class="profile-avatar" id="dash-avatar"></div>
+          <div class="profile-name" id="dash-name"></div>
+          <div class="profile-email" id="dash-email"></div>
+          <div class="profile-balance">
+            <div class="profile-balance-label">WALLET BALANCE</div>
+            <div class="profile-balance-value" id="dash-balance"></div>
+          </div>
+          <div class="profile-stats">
+            <div class="profile-stat-box">
+              <div class="profile-stat-value" id="dash-bids">—</div>
+              <div class="profile-stat-label">Total Bids</div>
+            </div>
+            <div class="profile-stat-box">
+              <div class="profile-stat-value" id="dash-wins">—</div>
+              <div class="profile-stat-label">Wins</div>
+            </div>
+            <div class="profile-stat-box" style="grid-column:1/-1">
+              <div class="profile-stat-value" id="dash-rating">—</div>
+              <div class="profile-stat-label">Seller Rating ⭐</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-full" onclick="navigateTo('auctions')">🌌 Browse Auctions</button>
+        </div>
+
+        <!-- Right Panels -->
+        <div>
+          <!-- Active Bids -->
+          <div class="dash-panel">
+            <div class="dash-panel-title">⚡ My Active Bids</div>
+            <div id="dash-active-bids"></div>
+          </div>
+
+          <!-- Watchlist -->
+          <div class="dash-panel">
+            <div class="dash-panel-title">💜 Watching</div>
+            <div id="dash-watchlist-summary"></div>
+            <div style="margin-top:1rem">
+              <button class="btn btn-secondary btn-sm" onclick="navigateTo('watchlist')">View Full Watchlist →</button>
+            </div>
+          </div>
+
+          <!-- Sell Panel -->
+          <div class="dash-panel" style="background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(6,182,212,0.05));border-color:rgba(168,85,247,0.3)">
+            <div class="dash-panel-title">🏷️ List an Item</div>
+            <p style="color:var(--text-mid);font-size:.88rem;margin-bottom:1rem">Ready to sell? List your item and reach thousands of active bidders across BidHub.</p>
+            <button class="btn btn-primary" onclick="openListModal()">+ Create Listing</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="justify-content:flex-start">
+            <div class="nav-logo-icon">🪐</div>
+            <div class="nav-logo-text">BidHub</div>
+          </div>
+          <p>The deep-space auction marketplace. Bid, win, and collect extraordinary items — from vintage watches to supercars — in a galaxy near you.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <ul class="footer-links">
+            <li><a onclick="navigateTo('auctions')">Browse Auctions</a></li>
+            <li><a onclick="openListModal()">Sell an Item</a></li>
+            <li><a onclick="navigateTo('watchlist')">My Watchlist</a></li>
+            <li><a onclick="navigateTo('dashboard')">Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Support</div>
+          <ul class="footer-links">
+            <li><a onclick="showToast('Help centre coming soon!','info')">Help Centre</a></li>
+            <li><a onclick="showToast('Buyer protection info coming soon!','info')">Buyer Protection</a></li>
+            <li><a onclick="showToast('Disputes page coming soon!','info')">Dispute Resolution</a></li>
+            <li><a onclick="showToast('Trust & Safety coming soon!','info')">Trust & Safety</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a onclick="showToast('About page coming soon!','info')">About Us</a></li>
+            <li><a onclick="showToast('Careers page coming soon!','info')">Careers</a></li>
+            <li><a onclick="showToast('Blog coming soon!','info')">Blog</a></li>
+            <li><a onclick="showToast('Press kit coming soon!','info')">Press</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BidHub Technologies Pvt. Ltd. · All Rights Reserved</span>
+        <span style="display:flex;gap:1rem">
+          <a style="color:inherit;cursor:pointer" onclick="showToast('Privacy policy coming soon!','info')">Privacy</a>
+          <a style="color:inherit;cursor:pointer" onclick="showToast('Terms coming soon!','info')">Terms</a>
+          <a style="color:inherit;cursor:pointer" onclick="showToast('Cookie policy coming soon!','info')">Cookies</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /app -->
+
+<!-- ══════════════════════════════
+     MODALS
+══════════════════════════════ -->
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="App.closeModal('modal-login')">✕</button>
+    <div style="text-align:center;font-size:2.5rem;margin-bottom:.75rem">🪐</div>
+    <div class="modal-title" style="text-align:center">Welcome Back</div>
+    <div class="modal-subtitle" style="text-align:center">Sign in to your BidHub account</div>
+
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input id="login-email" type="email" class="form-input" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input id="login-pass" type="password" class="form-input" placeholder="••••••••"
+        onkeydown="if(event.key==='Enter')App.login()" />
+    </div>
+    <div class="form-error" id="login-error"></div>
+
+    <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-md);padding:.75rem;margin-bottom:1rem;font-size:.8rem;color:var(--text-dim)">
+      <strong style="color:var(--nova-bright)">Demo accounts:</strong><br>
+      📧 demo@bidhub.space · 🔑 password<br>
+      📧 nebula@bidhub.space · 🔑 demo123
+    </div>
+
+    <button class="btn btn-primary btn-full" onclick="App.login()">🚀 Sign In</button>
+    <div class="form-switch-link">
+      Don't have an account? <button onclick="openRegisterModal()">Create one free</button>
+    </div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal-overlay" id="modal-register">
+  <div class="modal">
+    <button class="modal-close" onclick="App.closeModal('modal-register')">✕</button>
+    <div style="text-align:center;font-size:2.5rem;margin-bottom:.75rem">✨</div>
+    <div class="modal-title" style="text-align:center">Join BidHub</div>
+    <div class="modal-subtitle" style="text-align:center">Create your free account today</div>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input id="reg-username" type="text" class="form-input" placeholder="cosmic_bidder" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input id="reg-email" type="email" class="form-input" placeholder="you@example.com" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input id="reg-pass" type="password" class="form-input" placeholder="••••••••" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm</label>
+        <input id="reg-pass2" type="password" class="form-input" placeholder="••••••••"
+          onkeydown="if(event.key==='Enter')App.register()" />
+      </div>
+    </div>
+    <div class="form-error" id="reg-error"></div>
+
+    <button class="btn btn-primary btn-full" onclick="App.register()">✨ Create Account</button>
+    <div style="font-size:.76rem;color:var(--text-dim);text-align:center;margin-top:.75rem">
+      By signing up, you agree to our Terms of Service and Privacy Policy.
+    </div>
+    <div class="form-switch-link">
+      Already have an account? <button onclick="App.closeModal('modal-register');openLoginModal()">Sign in</button>
+    </div>
+  </div>
+</div>
+
+<!-- Product Detail Modal (dynamic) -->
+<div class="modal-overlay" id="modal-product" onclick="if(event.target===this)App.closeModal('modal-product')">
+  <!-- filled by JS -->
+</div>
+
+<!-- List Item Modal -->
+<div class="modal-overlay" id="modal-list">
+  <div class="modal modal-lg">
+    <button class="modal-close" onclick="App.closeModal('modal-list')">✕</button>
+    <div class="modal-title">🏷️ List an Item</div>
+    <div class="modal-subtitle">Fill in the details to create your auction listing.</div>
+
+    <div class="form-row">
+      <div class="form-group" style="grid-column:1/-1">
+        <label class="form-label">Item Title</label>
+        <input id="list-title" type="text" class="form-input" placeholder="e.g. Vintage Rolex Submariner 1970" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select id="list-category" class="form-select">
+          <option value="">Select Category</option>
+          <option>Electronics</option><option>Collectibles</option><option>Art</option>
+          <option>Vehicles</option><option>Watches</option><option>Jewelry</option>
+          <option>Gaming</option><option>Fashion</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Condition</label>
+        <select id="list-condition" class="form-select">
+          <option>New</option><option>Like New</option><option>Excellent</option>
+          <option>Good</option><option>Fair</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea id="list-desc" class="form-input" rows="3" placeholder="Describe your item in detail…" style="resize:vertical"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Starting Price (₹)</label>
+        <input id="list-start" type="number" class="form-input" placeholder="500" min="1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Buy Now Price (₹) — Optional</label>
+        <input id="list-buynow" type="number" class="form-input" placeholder="Leave blank to skip" min="1" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Auction Duration</label>
+      <select id="list-duration" class="form-select">
+        <option value="1">1 Day</option><option value="3">3 Days</option>
+        <option value="5" selected>5 Days</option><option value="7">7 Days</option>
+        <option value="14">14 Days</option>
+      </select>
+    </div>
+    <div class="form-error" id="list-error"></div>
+    <button class="btn btn-primary btn-full" onclick="App.createListing()">🚀 Launch Listing</button>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ══ Scripts ══ -->
+<script src="js/space.js"></script>
+<script src="js/app.js"></script>
+<script src="js/effects.js"></script>
+<script>
+  // ── Globals that need to be accessible after app.js ──
+  function navigateTo(page) {
+    if (window.App && typeof window._navigateTo === 'function') {
+      window._navigateTo(page);
+    }
+  }
+
+  // Expose navigateTo from app.js after load
+  document.addEventListener('DOMContentLoaded', function() {
+    // Patch navigateTo from module scope
+  });
+
+  // Sort handler
+  App.sortProducts = function(val) {
+    if (!window.App || !window.App._db) return;
+  };
+
+  // List modal opener
+  function openListModal() {
+    if (!App._isLoggedIn && !sessionStorage.getItem('bidhub_user')) {
+      openLoginModal(); return;
+    }
+    document.getElementById('modal-list').classList.add('open');
+  }
+  // Override with logged-in check
+  window.openListModal = function() {
+    const saved = sessionStorage.getItem('bidhub_user');
+    if (!saved) { openLoginModal(); return; }
+    document.getElementById('modal-list').classList.add('open');
+  };
+
+  // Create listing
+  App.createListing = function() {
+    const title    = document.getElementById('list-title').value.trim();
+    const category = document.getElementById('list-category').value;
+    const condition= document.getElementById('list-condition').value;
+    const desc     = document.getElementById('list-desc').value.trim();
+    const start    = parseInt(document.getElementById('list-start').value || 0);
+    const buyNow   = parseInt(document.getElementById('list-buynow').value || 0);
+    const duration = parseInt(document.getElementById('list-duration').value || 5);
+    const errEl    = document.getElementById('list-error');
+
+    if (!title || !category || !desc || start < 1) {
+      errEl.textContent = 'Please fill in all required fields.'; return;
+    }
+    errEl.textContent = '';
+
+    const endTime = new Date(Date.now() + duration * 86400000).toISOString();
+    const images = ['laptop','watch','gaming','art','card','car','jewelry','fashion'];
+    const imgKey = images[Math.floor(Math.random() * images.length)];
+
+    const newProduct = {
+      id: Date.now(),
+      title, category, condition,
+      description: desc,
+      image: imgKey,
+      startingPrice: start,
+      currentBid: start,
+      buyNow: buyNow > start ? buyNow : null,
+      seller: parseInt(sessionStorage.getItem('bidhub_user') || 0),
+      endTime,
+      bids: [],
+      views: 0,
+      watchCount: 0,
+      featured: false,
+    };
+
+    // Access db via the module — inject via window
+    if (window._bidhubDB) {
+      window._bidhubDB.products.unshift(newProduct);
+      App.closeModal('modal-list');
+      showToast('🎉 Your listing is live!', 'success');
+      navigateTo('auctions');
+    } else {
+      App.closeModal('modal-list');
+      showToast('🎉 Listing created! (Refreshing…)', 'success');
+    }
+  };
+
+  // Sort products
+  App.sortProducts = function(val) {
+    if (!window._bidhubDB) return;
+    const products = window._bidhubDB.products;
+    if (val === 'price-asc') products.sort((a,b) => a.currentBid - b.currentBid);
+    else if (val === 'price-desc') products.sort((a,b) => b.currentBid - a.currentBid);
+    else if (val === 'ending') products.sort((a,b) => new Date(a.endTime) - new Date(b.endTime));
+    else if (val === 'bids') products.sort((a,b) => b.bids.length - a.bids.length);
+    else products.sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
+
+    const grid = document.getElementById('auctions-product-grid');
+    if (grid) grid.innerHTML = products.map(p => {
+      // re-render using same logic — delegate
+      return `<div class="product-card" onclick="App.openProduct(${p.id})" style="cursor:pointer">
+        <div class="card-body" style="padding:2rem;text-align:center;color:var(--text-dim)">Loading…</div>
+      </div>`;
+    }).join('');
+    // Trigger re-render
+    if (window._renderAuctions) window._renderAuctions();
+  };
+</script>
+</body>
+</html>
